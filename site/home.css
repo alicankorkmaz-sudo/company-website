@@ -56,7 +56,8 @@ main:focus { outline: none; }
   .nav__toggle[aria-expanded="true"] path:first-child { transform: translateY(4px) rotate(45deg); }
   .nav__toggle[aria-expanded="true"] path:last-child { transform: translateY(-4px) rotate(-45deg); }
   .js .nav__links { display: none; }
-  .js .nav__links.is-open { display: block; flex-basis: 100%; padding-bottom: 24px; max-height: calc(100dvh - var(--nav)); overflow-y: auto; }
+  /* laid over the page, so closing it never shifts the link that just took focus */
+  .js .nav__links.is-open { display: block; position: absolute; top: 100%; left: 0; right: 0; padding: 0 var(--gut) 24px; background: var(--stone); border-bottom: 1px solid var(--line); max-height: calc(100dvh - var(--nav)); overflow-y: auto; }
   .js .nav__links li { border-top: 1px solid var(--line); }
   .js .nav__links a:not(.btn) { display: flex; min-height: 52px; font-size: 18px; }
   .js .nav__links li:last-child { padding-top: 20px; }
